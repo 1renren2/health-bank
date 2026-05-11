@@ -1,17 +1,18 @@
 <script>
 export default {
-  onLaunch: function () {
-    console.log('App Launch')
-  },
-  onShow: function () {
-    console.log('App Show')
-  },
-  onHide: function () {
-    console.log('App Hide')
-  },
+  onLaunch() {
+    if (!wx.cloud) {
+      console.error('请使用 2.2.3 或以上的基础库以使用云能力')
+      return
+    }
+    wx.cloud.init({
+      env: 'health-bank-env',
+      traceUser: true
+    })
+  }
 }
 </script>
 
 <style>
-/*每个页面公共css */
+page { background: var(--color-bg); }
 </style>

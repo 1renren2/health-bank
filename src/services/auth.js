@@ -1,32 +1,27 @@
-import { supabase } from '@/utils/supabase'
+const db = wx.cloud.database()
 
-export async function signUp(email, password) {
-  const { data, error } = await supabase.auth.signUp({ email, password })
-  if (error) throw error
-  return data.user
+export async function login() {
+  const { result } = await wx.cloud.callFunction({ name: 'login' })
+  return result.openid
 }
 
-export async function signIn(email, password) {
-  const { data, error } = await supabase.auth.signInWithPassword({ email, password })
-  if (error) throw error
-  return data.user
+export async function getProfile() {
+  const { data } = await db.collection('users').where({}).get()
+  return data[0] || null
 }
 
-export async function signOut() {
-  await supabase.auth.signOut()
+export async function updateProfile(updates) {
+  const profile = await getProfile()
+  if (profile) {
+    await db.collection('users').doc(profile._id).update({ data: updates })
+  }
 }
 
-export async function createProfile(userId) {
-  const { error } = await supabase.from('users').insert({ id: userId })
-  if (error) throw error
-}
-
-export async function fetchProfile(userId) {
-  const { data } = await supabase.from('users').select('*').eq('id', userId).single()
-  return data
-}
-
-export async function updateProfile(userId, updates) {
-  const { error } = await supabase.from('users').update(updates).eq('id', userId)
-  if (error) throw error
+export async function ensureUser() {
+  const profile = await getProfile()
+  if (!profile) {
+    await db.collection('users').add({ data: { target_calories: 2000, created_at: new Date() } })
+    return await getProfile()
+  }
+  return profile
 }
