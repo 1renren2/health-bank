@@ -1,0 +1,6 @@
+export * as authService from './auth'
+export * as dietService from './diet'
+export * as exerciseService from './exercise'
+export * as sleepService from './sleep'
+export * as weightService from './weight'
+export * as statsService from './stats'
