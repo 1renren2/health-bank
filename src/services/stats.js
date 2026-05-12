@@ -1,17 +1,23 @@
-const db = wx.cloud.database()
-const _ = db.command
+function getDb() { return wx.cloud.database() }
+function getCmd() { return getDb().command }
 
 export async function fetchDietByRange(startDate, endDate) {
+  const db = getDb()
+  const _ = getCmd()
   const { data } = await db.collection('diet_records').where({ date: _.gte(startDate).and(_.lte(endDate)) }).get()
   return data || []
 }
 
 export async function fetchExerciseByRange(startDate, endDate) {
+  const db = getDb()
+  const _ = getCmd()
   const { data } = await db.collection('exercise_records').where({ date: _.gte(startDate).and(_.lte(endDate)) }).get()
   return data || []
 }
 
 export async function fetchSleepByRange(startDate, endDate) {
+  const db = getDb()
+  const _ = getCmd()
   const { data } = await db.collection('sleep_records').where({ date: _.gte(startDate).and(_.lte(endDate)) }).get()
   return data || []
 }

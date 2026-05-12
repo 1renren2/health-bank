@@ -6,7 +6,7 @@ export default {
       return
     }
     wx.cloud.init({
-      env: 'health-bank-env',
+      env: 'cloud1-d0gthw98ze07cb0eb',
       traceUser: true
     })
   }
@@ -14,5 +14,5 @@ export default {
 </script>
 
 <style>
-page { background: var(--color-bg); }
+page { background: #f8fafc; }
 </style>

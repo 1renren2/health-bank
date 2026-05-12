@@ -2,10 +2,9 @@ import { defineStore } from 'pinia'
 import * as authSvc from '@/services/auth'
 
 export const useAuthStore = defineStore('auth', {
-  state: () => ({ openid: null, profile: null }),
+  state: () => ({ profile: null }),
   actions: {
-    async login() {
-      this.openid = await authSvc.login()
+    async init() {
       this.profile = await authSvc.ensureUser()
     },
     async updateProfile(updates) {

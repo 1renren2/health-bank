@@ -5,10 +5,10 @@
 </template>
 
 <script setup>
-defineProps({ color: { type: String, default: 'var(--color-primary)' } })
+defineProps({ color: { type: String, default: '#3b82f6' } })
 defineEmits(['click'])
 </script>
 
 <style scoped>
-.submit-btn { color: white; border: none; border-radius: var(--radius-sm); padding: 14px; font-size: 16px; width: 100%; }
+.submit-btn { color: white; border: none; border-radius: 8px; padding: 14px; font-size: 16px; width: 100%; }
 </style>

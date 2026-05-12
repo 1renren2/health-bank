@@ -1,0 +1,17 @@
+[
+  {"name":"跑步","calories_per_min":10},
+  {"name":"快走","calories_per_min":5},
+  {"name":"游泳","calories_per_min":11},
+  {"name":"骑车","calories_per_min":8},
+  {"name":"跳绳","calories_per_min":12},
+  {"name":"篮球","calories_per_min":8},
+  {"name":"羽毛球","calories_per_min":7},
+  {"name":"瑜伽","calories_per_min":4},
+  {"name":"健身","calories_per_min":7},
+  {"name":"散步","calories_per_min":3},
+  {"name":"爬山","calories_per_min":9},
+  {"name":"跳舞","calories_per_min":6},
+  {"name":"乒乓球","calories_per_min":5},
+  {"name":"足球","calories_per_min":9},
+  {"name":"太极","calories_per_min":3}
+]

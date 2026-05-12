@@ -14,8 +14,8 @@ defineEmits(['delete'])
 </script>
 
 <style scoped>
-.record-item { background: var(--color-card); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--shadow-card); }
-.name { font-size: 14px; font-weight: 500; color: var(--color-text); }
-.meta { font-size: 12px; color: var(--color-text-muted); display: block; margin-top: 2px; }
-.delete { color: var(--color-danger); font-size: 13px; }
+.record-item { background: #ffffff; border-radius: 8px; padding: 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.name { font-size: 14px; font-weight: 500; color: #1e293b; }
+.meta { font-size: 12px; color: #94a3b8; display: block; margin-top: 2px; }
+.delete { color: #ef4444; font-size: 13px; }
 </style>

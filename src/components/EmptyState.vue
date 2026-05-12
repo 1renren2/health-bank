@@ -10,5 +10,5 @@ defineProps({ text: { type: String, default: '暂无记录' } })
 
 <style scoped>
 .empty { text-align: center; padding: 30px; }
-.empty text { color: var(--color-text-muted); font-size: 14px; }
+.empty text { color: #94a3b8; font-size: 14px; }
 </style>
